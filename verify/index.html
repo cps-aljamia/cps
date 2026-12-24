@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>التحقق من وثائق المدرسة — مدرسة التدريب النموذجية</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../site.css">
+  <script src="verify.js" defer></script>
+</head>
+<body class="page-verify">
+  <header class="top"><div class="bar">
+    <a class="brand" href="../index.html"><span>مدرسة التدريب النموذجية</span></a>
+    <nav aria-label="أقسام الموقع">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../verify/index.html" aria-current="page">التحقق من وثيقة</a>
+      <a href="../calendar/index.html">التقويم</a>
+      
+      <a href="../fees/index.html">الرسوم</a>
+      
+      <a href="../register/index.html">التسجيل المبدئي</a>
+      <a href="../contact/index.html">تواصل معنا</a>
+      
+    </nav>
+  </div></header>
+  
+  
+  
+  <main>
+<h1>التحقق من وثائق المدرسة</h1>
+<p class="lead">اكتب الرمز المطبوع على الوثيقة، أو امسح الرمز المربع بكاميرا الهاتف. تؤكد هذه الصفحة أن المدرسة أصدرت وثيقة بهذا الرمز، ونوعها، وتاريخها، وهل ما زالت سارية. لا تعرض الوثيقة نفسها ولا الأسماء ولا الدرجات.</p>
+<p class="muted small">الوثائق التي يمكن التحقق منها هنا: الشهادة، كشف الدرجات، خطاب رسمي.</p>
+<form id="form" class="card form" novalidate>
+  <label for="code">رمز التحقق</label>
+  <input id="code" class="ltr code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" maxlength="20">
+  <button id="check" type="submit">تحقق</button>
+</form>
+<section id="result" class="result" hidden aria-live="polite"></section>
+<p class="note">يكفي الرمز وحده: لا تطلب هذه الصفحة اسمًا ولا أي بيانات، ويجري التحقق على جهازك دون أن يُرسل الرمز إلى أي مكان.</p>
+<p class="note" id="updated"></p>
+</main>
+  
+  <p class="always" id="always" role="note">تنبيه دائم من المدرسة: لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
+  <footer class="foot"><div class="inner">
+    <div class="who"><strong>مدرسة التدريب النموذجية</strong></div>
+    <div class="contact">
+      
+      
+      
+    </div>
+    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-24</span></div>
+  </div></footer>
+</body>
+</html>

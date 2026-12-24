@@ -4,19 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>مدرسة التدريب النموذجية</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css">
+  
 </head>
-<body>
-  <main class="stopped">
-    <div class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div>
+<body class="page-home">
+  <header class="top"><div class="bar">
+    <a class="brand" href="index.html"><span>مدرسة التدريب النموذجية</span></a>
+    <nav aria-label="أقسام الموقع">
+      <a href="index.html" aria-current="page">الرئيسية</a>
+      <a href="verify/index.html">التحقق من وثيقة</a>
+      <a href="calendar/index.html">التقويم</a>
+      
+      <a href="fees/index.html">الرسوم</a>
+      
+      <a href="register/index.html">التسجيل المبدئي</a>
+      <a href="contact/index.html">تواصل معنا</a>
+      
+    </nav>
+  </div></header>
+  
+  
+  
+  <main>
+<section class="hero">
+  
+  <div class="hero-text">
     <h1>مدرسة التدريب النموذجية</h1>
-    <p class="lead">موقع المدرسة متوقف مؤقتًا للصيانة.</p>
-    <div class="card">
-    <p>لا تُدخل أي رمز في أي صفحة تدّعي أنها من المدرسة حتى يعود الموقع، ولا تحوّل أي مال بناءً على رسالة أو صفحة.</p>
-    <p>ستعطيكم المدرسة أوراقًا جديدة عند عودة الموقع. للاستفسار: <span class="ltr">71234568450</span></p>
+    
+  </div>
+</section>
+
+<section class="tiles">
+  <a class="tile" href="verify/index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><strong>التحقق من وثيقة</strong><span class="d">تأكد أن شهادة أو خطابًا صادر من المدرسة</span></a>
+  <a class="tile" href="calendar/index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><strong>التقويم المدرسي</strong><span class="d">الإجازات وفترات الاختبارات والفعاليات</span></a>
+  
+  <a class="tile" href="fees/index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><strong>الرسوم الدراسية</strong><span class="d">رسوم كل صف للعام <span class="ltr">2026-2027</span></span></a>
+  
+  
+  <a class="tile" href="register/index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M15 5.5h2.5a1.5 1.5 0 011.5 1.5v12.5a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 19.5V7a1.5 1.5 0 011.5-1.5H9"/><path d="M12 11v6M9 14h6"/></svg></span><strong>التسجيل المبدئي</strong><span class="d">قدّم طلب التحاق ابنك من هاتفك</span></a>
+  
+  <a class="tile" href="day/index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><strong>الدوام والباصات</strong><span class="d">بداية الدوام ونهايته وخطوط الباصات</span></a>
+  <a class="tile" href="contact/index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.5-4A8 8 0 1120 11.5z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5"/></svg></span><strong>تواصل معنا</strong><span class="d">اختر حاجتك: استفسار، دفع، طلب مهم، تسجيل، غياب، طارئ</span></a>
+  
+</section>
+
+</main>
+  
+  <p class="always" id="always" role="note">تنبيه دائم من المدرسة: لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
+  <footer class="foot"><div class="inner">
+    <div class="who"><strong>مدرسة التدريب النموذجية</strong> — 22 مايو</div>
+    <div class="contact">
+      <span>هاتف: <span class="ltr">71234568450</span></span>
+      <span>واتساب المدرسة: <a class="wa ltr" href="https://wa.me/7770458204" rel="noopener noreferrer">+777 045 820 4</a></span>
+      <a href="https://maps.app.goo.gl/mdbHFRSckeWeeaeH9" rel="noopener noreferrer">موقع المدرسة على الخريطة</a>
     </div>
-  </main>
+    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-25</span></div>
+  </div></footer>
 </body>
 </html>

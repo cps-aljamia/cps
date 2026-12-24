@@ -4,19 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>مدرسة التدريب النموذجية</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>التسجيل المبدئي — مدرسة التدريب النموذجية</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../site.css">
+  <script src="qr.js" defer></script><script src="register.js" defer></script>
 </head>
-<body>
-  <main class="stopped">
-    <div class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div>
-    <h1>مدرسة التدريب النموذجية</h1>
-    <p class="lead">موقع المدرسة متوقف مؤقتًا للصيانة.</p>
-    <div class="card">
-    <p>لا تُدخل أي رمز في أي صفحة تدّعي أنها من المدرسة حتى يعود الموقع، ولا تحوّل أي مال بناءً على رسالة أو صفحة.</p>
-    <p>ستعطيكم المدرسة أوراقًا جديدة عند عودة الموقع. للاستفسار: <span class="ltr">71234568450</span></p>
+<body class="page-register">
+  <header class="top"><div class="bar">
+    <a class="brand" href="../index.html"><span>مدرسة التدريب النموذجية</span></a>
+    <nav aria-label="أقسام الموقع">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../verify/index.html">التحقق من وثيقة</a>
+      <a href="../calendar/index.html">التقويم</a>
+      
+      <a href="../fees/index.html">الرسوم</a>
+      
+      <a href="../register/index.html" aria-current="page">التسجيل المبدئي</a>
+      <a href="../contact/index.html">تواصل معنا</a>
+      
+    </nav>
+  </div></header>
+  
+  
+  
+  <main>
+<h1>التسجيل المبدئي للطلاب الجدد</h1>
+<p class="notice">التسجيل للعام الدراسي <strong class="ltr">2026-2027</strong>.</p>
+<p class="lead">املأ البيانات على هاتفك، فيظهر لك رمز مربع. اعرضه في مكتب المدرسة، فتُنقل البيانات إلى طلب الالتحاق دون إعادة كتابتها. لا يُحفظ شيء مما تكتبه على هذا الموقع، ولا يخرج من هاتفك إلا إذا عرضته أنت في المدرسة أو أرسلته بنفسك برسالة واتساب.</p>
+<form id="reg" class="card form" novalidate data-wa="7770458204">
+  <fieldset><legend>بيانات الطالب</legend>
+    <label for="f">الاسم الأول</label><input id="f" maxlength="50" required>
+    <label for="fa">اسم الأب</label><input id="fa" maxlength="50" required>
+    <label for="gf">اسم الجد</label><input id="gf" maxlength="50">
+    <label for="fm">اللقب (اسم العائلة)</label><input id="fm" maxlength="50" required>
+    <label for="g">الجنس</label>
+    <select id="g" required><option value="">—</option><option value="m">ذكر</option><option value="f">أنثى</option></select>
+    <label for="b">تاريخ الميلاد</label><input id="b" type="date" class="ltr" required>
+    <label for="gr">الصف المطلوب</label>
+    <select id="gr" required><option value="">—</option><option value="1">روضة أولى (الروضة)</option><option value="2">روضة ثانية (الروضة)</option><option value="3">الصف الأول (الابتدائي)</option><option value="4">الصف الثاني (الابتدائي)</option><option value="5">الصف الثالث (الابتدائي)</option><option value="6">الصف الرابع (الابتدائي)</option><option value="7">الصف الخامس (الابتدائي)</option><option value="8">الصف السادس (الابتدائي)</option><option value="9">الصف السابع (الإعدادي)</option><option value="10">الصف الثامن (الإعدادي)</option><option value="11">الصف التاسع (الإعدادي)</option><option value="12">الأول الثانوي (الثانوي)</option><option value="13">الثاني الثانوي (الثانوي)</option><option value="14">الثالث الثانوي (الثانوي)</option></select>
+    <label for="ps">المدرسة السابقة (إن وُجدت)</label><input id="ps" maxlength="150">
+  </fieldset>
+  <fieldset><legend>ولي الأمر</legend>
+    <label for="gn">اسم ولي الأمر</label><input id="gn" maxlength="150" required>
+    <label for="gp">رقم الجوال</label><input id="gp" type="tel" class="ltr" maxlength="20" required>
+    <label for="sb">إخوة يدرسون في المدرسة الآن (الاسم والصف، إن وُجدوا)</label><input id="sb" maxlength="100">
+    <label for="nt">ملاحظات (اختياري)</label><textarea id="nt" maxlength="150" rows="2"></textarea>
+  </fieldset>
+  <p id="err" class="error" hidden></p>
+  <button type="submit">أظهر الرمز</button>
+</form>
+<section id="out" class="card center" hidden>
+  <h2>رمز طلب التسجيل</h2>
+  <div id="qr" class="qr"></div>
+  <p>اعرض هذا الرمز في مكتب المدرسة، أو التقط له صورة لتعرضها لاحقًا.</p>
+  <p><a id="wa" class="button" href="#" rel="noopener noreferrer">أو أرسل الطلب برسالة واتساب إلى المدرسة</a></p>
+  <p class="note">الإرسال بواتساب ينقل البيانات إلى رقم المدرسة عبر واتساب؛ اختر ما يناسبك.</p>
+  <p><button id="edit" type="button" class="secondary">تعديل البيانات</button></p>
+</section>
+<p class="note">هذا طلب مبدئي: يكتمل التسجيل في المدرسة بعد مراجعة الوثائق. لا تدفع أي مبلغ قبل أن تراجع مكتب المدرسة.</p>
+</main>
+  
+  <p class="always" id="always" role="note">تنبيه دائم من المدرسة: لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
+  <footer class="foot"><div class="inner">
+    <div class="who"><strong>مدرسة التدريب النموذجية</strong> — 22 مايو</div>
+    <div class="contact">
+      <span>هاتف: <span class="ltr">71234568450</span></span>
+      <span>واتساب المدرسة: <a class="wa ltr" href="https://wa.me/7770458204" rel="noopener noreferrer">+777 045 820 4</a></span>
+      <a href="https://maps.app.goo.gl/mdbHFRSckeWeeaeH9" rel="noopener noreferrer">موقع المدرسة على الخريطة</a>
     </div>
-  </main>
+    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-25</span></div>
+  </div></footer>
 </body>
 </html>

@@ -1,0 +1,1 @@
+{"format":"cps-verify","v":1,"school":"مدرسة التدريب النموذجية","made_at":"2026-12-25T01:42+03:00","kdf":{"name":"PBKDF2-SHA256","iterations":600000,"salt":"qMa5yqkjUO/tiELDtOTEDg=="},"kinds":{"certificate":"الشهادة","report_card":"كشف الدرجات","letter":"خطاب رسمي"},"count":0,"waiting":0}

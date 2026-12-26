@@ -4,13 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>التسجيل المبدئي — مدرسة التدريب النموذجية</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#2b3289">
+  <link rel="icon" href="../icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="مدرسة التدريب">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="../app.js" defer></script>
   <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
   <script src="qr.js" defer></script><script src="register.js" defer></script>
 </head>
-<body class="page-register">
+<body class="page-register theme-school">
   <header class="top"><div class="bar">
     <a class="brand" href="../index.html"><span>مدرسة التدريب النموذجية</span></a>
     <nav aria-label="أقسام الموقع">
@@ -27,53 +36,157 @@
   </div></header>
   
   
+  <details class="always" id="always" role="note" open><summary>تنبيه دائم من المدرسة</summary>
+    <p>لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
+    <button type="button" class="button" id="always-ok" hidden>فهمت، أخفِ التنبيه</button></details>
   
+  
+  
+  <p class="notice offline-line" id="offline-line" role="status" hidden>لا يوجد اتصال بالإنترنت الآن: هذه آخر نسخة حُفظت في جهازك، بتاريخ <span class="ltr">2026-12-26</span>.</p>
   <main>
 <h1>التسجيل المبدئي للطلاب الجدد</h1>
 <p class="notice">التسجيل للعام الدراسي <strong class="ltr">2026-2027</strong>.</p>
-<p class="lead">املأ البيانات على هاتفك، فيظهر لك رمز مربع. اعرضه في مكتب المدرسة، فتُنقل البيانات إلى طلب الالتحاق دون إعادة كتابتها. لا يُحفظ شيء مما تكتبه على هذا الموقع، ولا يخرج من هاتفك إلا إذا عرضته أنت في المدرسة أو أرسلته بنفسك برسالة واتساب.</p>
-<form id="reg" class="card form" novalidate data-wa="7770458204">
-  <fieldset><legend>بيانات الطالب</legend>
-    <label for="f">الاسم الأول</label><input id="f" maxlength="50" required>
-    <label for="fa">اسم الأب</label><input id="fa" maxlength="50" required>
-    <label for="gf">اسم الجد</label><input id="gf" maxlength="50">
-    <label for="fm">اللقب (اسم العائلة)</label><input id="fm" maxlength="50" required>
+<section id="track" class="card" hidden aria-live="polite">
+  <h2>متابعة طلبك</h2>
+  <ul id="track-list" class="track"></ul>
+  <p class="note">تظهر حالة الطلب هنا بعد وصوله إلى المدرسة وتحديث الموقع. لا يراها أحد غيرك: تُفتح بسرّ محفوظ في هذا الهاتف فقط.</p>
+</section>
+<p class="lead">املأ البيانات على هاتفك في ثلاث خطوات، فيظهر لك رمز مربع ورقم مرجع. الطلب مقفل بمفتاح المدرسة: لا يقرؤه أحد يرى الرمز أو الرسالة، ولا يفتحه إلا نظام المدرسة.</p>
+<ol class="reg-steps" id="steps" aria-label="خطوات الطلب">
+  <li class="on" data-s="1"><span>1</span> الطالب</li><li data-s="2"><span>2</span> ولي الأمر</li><li data-s="3"><span>3</span> المراجعة</li>
+</ol>
+<form id="reg" class="card form" novalidate data-gen="1" data-key="BIK7bj9RqyQaLHUVKWv4dql/uepxZKGLGyX+aEf84Nt8xUApr88MKUqI6tqm+H4B+jGVm2TZUgLtsvalYxBGmW0=" data-start="2026-09-01" data-wa="7770458204">
+  <fieldset id="s1" data-step="1"><legend>بيانات الطالب</legend>
+    <label for="f">الاسم الأول</label><input id="f" maxlength="50" required autocomplete="off">
+    <label for="fa">اسم الأب</label><input id="fa" maxlength="50" required autocomplete="off">
+    <label for="gf">اسم الجد (اختياري الآن، ويُطلب عند التسجيل)</label><input id="gf" maxlength="50" autocomplete="off">
+    <label for="fm">اللقب (اسم العائلة)</label><input id="fm" maxlength="50" required autocomplete="off">
     <label for="g">الجنس</label>
     <select id="g" required><option value="">—</option><option value="m">ذكر</option><option value="f">أنثى</option></select>
     <label for="b">تاريخ الميلاد</label><input id="b" type="date" class="ltr" required>
     <label for="gr">الصف المطلوب</label>
     <select id="gr" required><option value="">—</option><option value="1">روضة أولى (الروضة)</option><option value="2">روضة ثانية (الروضة)</option><option value="3">الصف الأول (الابتدائي)</option><option value="4">الصف الثاني (الابتدائي)</option><option value="5">الصف الثالث (الابتدائي)</option><option value="6">الصف الرابع (الابتدائي)</option><option value="7">الصف الخامس (الابتدائي)</option><option value="8">الصف السادس (الابتدائي)</option><option value="9">الصف السابع (الإعدادي)</option><option value="10">الصف الثامن (الإعدادي)</option><option value="11">الصف التاسع (الإعدادي)</option><option value="12">الأول الثانوي (الثانوي)</option><option value="13">الثاني الثانوي (الثانوي)</option><option value="14">الثالث الثانوي (الثانوي)</option></select>
-    <label for="ps">المدرسة السابقة (إن وُجدت)</label><input id="ps" maxlength="150">
+    <p id="age-warn" class="result warn" hidden aria-live="polite"></p>
+    <div id="grade-info" class="grade-info" hidden>
+      <div class="gfee" data-g="1" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="2" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="3" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="4" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="5" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="6" hidden>
+        <h3>رسوم الصف الرابع للعام</h3>
+        <table class="mini"><tbody><tr><td>رسوم التسجيل</td><td class="num">20,000 ريال يمني</td></tr><tr><td>الرسوم الدراسية</td><td class="num">280,000 ريال يمني</td></tr>
+          <tr class="total"><td>المجموع</td><td class="num"><strong>300,000 ريال يمني</strong></td></tr></tbody></table>
+        
+      </div><div class="gfee" data-g="7" hidden>
+        <h3>رسوم الصف الخامس للعام</h3>
+        <table class="mini"><tbody><tr><td>رسوم التسجيل</td><td class="num">20,000 ريال يمني</td></tr><tr><td>الرسوم الدراسية</td><td class="num">300,000 ريال يمني</td></tr>
+          <tr class="total"><td>المجموع</td><td class="num"><strong>320,000 ريال يمني</strong></td></tr></tbody></table>
+        
+      </div><div class="gfee" data-g="8" hidden>
+        <h3>رسوم الصف السادس للعام</h3>
+        <table class="mini"><tbody><tr><td>رسوم التسجيل</td><td class="num">20,000 ريال يمني</td></tr><tr><td>الرسوم الدراسية</td><td class="num">320,000 ريال يمني</td></tr>
+          <tr class="total"><td>المجموع</td><td class="num"><strong>340,000 ريال يمني</strong></td></tr></tbody></table>
+        
+      </div><div class="gfee" data-g="9" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="10" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="11" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="12" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="13" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div><div class="gfee" data-g="14" hidden>
+        <p class="note">تُعلَن رسوم هذا الصف في مكتب المدرسة.</p>
+      </div>
+      
+    </div>
+    <label for="ps">المدرسة السابقة (إن وُجدت)</label><input id="ps" maxlength="150" autocomplete="off">
+    <div class="step-buttons"><button type="button" id="go2">التالي</button></div>
   </fieldset>
-  <fieldset><legend>ولي الأمر</legend>
-    <label for="gn">اسم ولي الأمر</label><input id="gn" maxlength="150" required>
-    <label for="gp">رقم الجوال</label><input id="gp" type="tel" class="ltr" maxlength="20" required>
-    <label for="sb">إخوة يدرسون في المدرسة الآن (الاسم والصف، إن وُجدوا)</label><input id="sb" maxlength="100">
+  <fieldset id="s2" data-step="2" hidden><legend>ولي الأمر</legend>
+    <label for="gn">اسم ولي الأمر</label><input id="gn" maxlength="150" required autocomplete="off">
+    <label for="gp">رقم الجوال</label><input id="gp" type="tel" class="ltr" maxlength="20" required autocomplete="off">
+    <label for="sb">إخوة يدرسون في المدرسة الآن (الاسم والصف، إن وُجدوا)</label><input id="sb" maxlength="100" autocomplete="off">
+    <p class="note">إن كان لك أبناء في المدرسة الآن، فالأسهل أن تسجّل أخاهم من «صفحة العائلة» بزر «سجّل ابنًا جديدًا».</p>
     <label for="nt">ملاحظات (اختياري)</label><textarea id="nt" maxlength="150" rows="2"></textarea>
+    <div class="step-buttons"><button type="button" class="secondary" data-back="1">رجوع</button><button type="button" id="go3">التالي</button></div>
   </fieldset>
-  <p id="err" class="error" hidden></p>
-  <button type="submit">أظهر الرمز</button>
+  <fieldset id="s3" data-step="3" hidden><legend>المراجعة</legend>
+    <dl id="review" class="review"></dl>
+    <label for="w">يوم يناسبك لزيارة المدرسة</label>
+    <select id="w"><option value="">لا أحدد الآن</option><option value="2026-12-28">الاثنين 28 ديسمبر</option><option value="2026-12-29">الثلاثاء 29 ديسمبر</option><option value="2026-12-30">الأربعاء 30 ديسمبر</option><option value="2027-01-02">السبت 2 يناير</option><option value="2027-01-03">الأحد 3 يناير</option><option value="2027-01-04">الاثنين 4 يناير</option><option value="2027-01-05">الثلاثاء 5 يناير</option><option value="2027-01-06">الأربعاء 6 يناير</option><option value="2027-01-09">السبت 9 يناير</option><option value="2027-01-10">الأحد 10 يناير</option></select>
+    <p class="note">تؤكد المدرسة يوم الزيارة، ويظهر في «متابعة طلبك» أعلى هذه الصفحة.</p>
+    <div class="step-buttons"><button type="button" class="secondary" data-back="2">رجوع</button><button type="submit" id="make">جهّز الطلب</button></div>
+  </fieldset>
+  <p id="err" class="error" hidden aria-live="polite"></p>
+  <p class="note" id="draft-note">يُحفظ ما تكتبه في هذا الهاتف فقط لتكمل لاحقًا، ويُمسح وحده بعد 30 يومًا. <button type="button" id="wipe" class="linkish">امسح ما كتبته من هذا الهاتف</button></p>
 </form>
 <section id="out" class="card center" hidden>
-  <h2>رمز طلب التسجيل</h2>
+  <h2>طلبك جاهز</h2>
+  <p class="ref-line">رقم المرجع: <strong id="ref" class="ltr"></strong> — اذكره إن اتصلت بالمدرسة.</p>
   <div id="qr" class="qr"></div>
   <p>اعرض هذا الرمز في مكتب المدرسة، أو التقط له صورة لتعرضها لاحقًا.</p>
   <p><a id="wa" class="button" href="#" rel="noopener noreferrer">أو أرسل الطلب برسالة واتساب إلى المدرسة</a></p>
-  <p class="note">الإرسال بواتساب ينقل البيانات إلى رقم المدرسة عبر واتساب؛ اختر ما يناسبك.</p>
+  <div class="sealed"><button id="copy" type="button" class="secondary">انسخ الطلب</button>
+    <textarea id="token" class="ltr small" rows="3" readonly aria-label="الطلب المقفل"></textarea></div>
+  <p class="note">الطلب مقفل: من يرى الرمز أو الرسالة لا يقرأ منها شيئًا.</p>
   <p><button id="edit" type="button" class="secondary">تعديل البيانات</button></p>
 </section>
 <p class="note">هذا طلب مبدئي: يكتمل التسجيل في المدرسة بعد مراجعة الوثائق. لا تدفع أي مبلغ قبل أن تراجع مكتب المدرسة.</p>
+
+<section class="card install" id="install" hidden aria-labelledby="install-title">
+  <div class="install-head">
+    <img src="../icons/icon-192.png" alt="" width="56" height="56">
+    <div><h2 id="install-title">ثبّت الموقع على هاتفك</h2>
+      <p class="small muted">يفتح من أيقونة على الشاشة كتطبيق، ويعرض آخر نسخة حُفظت حتى بلا إنترنت. لا يُنزَّل شيء من خارج الموقع، ولا يُحفظ رمز العائلة.</p></div>
+  </div>
+  <div id="install-do" hidden><button type="button" class="button" id="install-btn">ثبّت الآن</button></div>
+  <div id="install-ios" hidden>
+    <ol class="install-steps">
+      <li>اضغط زر المشاركة <svg class="glyph" viewBox="0 0 24 24" aria-label="زر المشاركة"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H4.5v9.5h15V11H18"/></svg> أسفل الشاشة (أو أعلاها في iPad). إن لم تجده فاضغط <svg class="glyph" viewBox="0 0 24 24" aria-label="زر النقاط الثلاث"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg> ثم «مشاركة».</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+      <li>اضغط «إضافة». تظهر أيقونة المدرسة على شاشتك.</li>
+    </ol>
+    <button type="button" class="linkish" id="install-added">أضفتُه</button>
+  </div>
+  <div id="install-android" hidden>
+    <ol class="install-steps">
+      <li>افتح قائمة المتصفح <svg class="glyph" viewBox="0 0 24 24" aria-label="زر القائمة"><circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/></svg> أعلى الشاشة أو أسفلها.</li>
+      <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    </ol>
+  </div>
+  <div id="install-mac" hidden>
+    <ol class="install-steps">
+      <li>من قائمة «ملف» في Safari اختر «إضافة إلى Dock».</li>
+    </ol>
+  </div>
+  <p class="small install-foot"><a href="../app/index.html">طريقة التثبيت في كل جهاز</a> · <button type="button" class="linkish" id="install-later">ليس الآن</button></p>
+</section>
 </main>
-  
-  <p class="always" id="always" role="note">تنبيه دائم من المدرسة: لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
   <footer class="foot"><div class="inner">
     <div class="who"><strong>مدرسة التدريب النموذجية</strong> — 22 مايو</div>
     <div class="contact">
-      <span>هاتف: <span class="ltr">71234568450</span></span>
+      <span>هاتف: <span class="ltr">+712 345 684 50</span></span>
       <span>واتساب المدرسة: <a class="wa ltr" href="https://wa.me/7770458204" rel="noopener noreferrer">+777 045 820 4</a></span>
       <a href="https://maps.app.goo.gl/mdbHFRSckeWeeaeH9" rel="noopener noreferrer">موقع المدرسة على الخريطة</a>
     </div>
-    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-25</span></div>
+    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-26</span> · <a href="../app/index.html">ثبّت الموقع كتطبيق</a></div>
   </div></footer>
+  
+  <nav class="dock" aria-label="التنقل السريع">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5"/><path d="M6 10v9.5h12V10"/></svg><span>الرئيسية</span></a>
+    <a href="../family/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.5-3.2 2.8-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.3"/><path d="M15.6 14.4c2.5-.2 4.4 1.5 4.9 4.3"/></svg><span>العائلة</span></a>
+    <a href="../calendar/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>التقويم</span></a>
+    <a href="../contact/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.5-4A8 8 0 1120 11.5z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5"/></svg><span>تواصل</span></a>
+    <a href="../index.html#services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>المزيد</span></a>
+  </nav>
 </body>
 </html>

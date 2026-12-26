@@ -4,13 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>صفحة العائلة — مدرسة التدريب النموذجية</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#2b3289">
+  <link rel="icon" href="../icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="مدرسة التدريب">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="../app.js" defer></script>
   <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
   <script src="family.js" defer></script>
 </head>
-<body class="page-family">
+<body class="page-family theme-school">
   <header class="top"><div class="bar">
     <a class="brand" href="../index.html"><span>مدرسة التدريب النموذجية</span></a>
     <nav aria-label="أقسام الموقع">
@@ -27,7 +36,13 @@
   </div></header>
   
   
+  <details class="always" id="always" role="note" open><summary>تنبيه دائم من المدرسة</summary>
+    <p>لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
+    <button type="button" class="button" id="always-ok" hidden>فهمت، أخفِ التنبيه</button></details>
   
+  
+  
+  <p class="notice offline-line" id="offline-line" role="status" hidden>لا يوجد اتصال بالإنترنت الآن: هذه آخر نسخة حُفظت في جهازك، بتاريخ <span class="ltr">2026-12-26</span>.</p>
   <main>
 <h1>صفحة العائلة</h1>
 <p class="lead">اكتب رمز العائلة المطبوع على ورقة المدرسة، أو امسح الرمز المربع في الورقة. تُفتح الصفحة على هاتفك وحده: لا يُرسل الرمز إلى أي مكان، ولا تحفظه الصفحة.</p>
@@ -37,105 +52,204 @@
   <button type="submit">افتح</button>
 </form>
 <p id="status" class="result" hidden aria-live="polite"></p>
-<section id="family" hidden>
-  <p class="note" id="made"></p>
-  <div id="kids"></div>
-  <section class="card" id="msgs-card" hidden><h2>رسائل المدرسة</h2><div id="msgs"></div></section>
+<section id="family" class="fam" hidden>
   
-  <section class="card" id="need-card">
-    <h2>ماذا تريد؟</h2>
-    <div class="need" id="need" role="group" aria-label="ماذا تريد؟">
-      <button type="button" data-need="pay" aria-pressed="false">الدفع الإلكتروني<small>على مدار 24 ساعة</small></button><button type="button" data-need="requests" aria-pressed="false">طلب مهم<small>يُرد خلال يوم عمل</small></button><button type="button" data-need="absence" aria-pressed="false">غياب أو تأخر<small>يُرد في اليوم نفسه</small></button><button type="button" data-need="info" aria-pressed="false">سؤال أو استفسار عام<small>يُرد خلال يومي عمل</small></button><button type="button" data-need="emergency" aria-pressed="false">حالة طارئة<small>اتصال مباشر</small></button>
+  <header class="fam-top">
+    <div class="fam-head">
+      <button type="button" id="back" class="fam-icon" hidden aria-label="رجوع إلى عائلتي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      <div class="fam-title"><h2 id="v-title">أهلًا بك</h2><p id="made"></p></div>
     </div>
-    <ul id="ways-data" hidden><li data-code="pay" data-wa="" data-tel="" data-shown="" data-title="الدفع الإلكتروني" data-reply="على مدار 24 ساعة" data-hours="24 ساعة"></li><li data-code="requests" data-wa="7770458204" data-tel="7770458204" data-shown="+777 045 820 4" data-title="طلب مهم" data-reply="يُرد خلال يوم عمل" data-hours="أيام الدوام"></li><li data-code="absence" data-wa="7770458204" data-tel="" data-shown="+777 045 820 4" data-title="غياب أو تأخر" data-reply="يُرد في اليوم نفسه" data-hours="أيام الدوام"></li><li data-code="admission" data-wa="7770458204" data-tel="7770458204" data-shown="+777 045 820 4" data-title="تسجيل طالب جديد" data-reply="يُرد خلال يوم عمل" data-hours="أيام الدوام"></li><li data-code="info" data-wa="7770458204" data-tel="" data-shown="+777 045 820 4" data-title="سؤال أو استفسار عام" data-reply="يُرد خلال يومي عمل" data-hours="أيام الدوام"></li><li data-code="emergency" data-wa="" data-tel="71234568450" data-shown="+712 345 684 50" data-title="حالة طارئة" data-reply="اتصال مباشر" data-hours="أيام الدوام"></li></ul>
-    <div id="need-call" class="way-to" hidden><p id="need-call-text"></p><p class="actions"><a id="need-tel" class="button" href="#">اتصال</a> <a id="need-wa" class="button secondary" href="#" rel="noopener noreferrer">واتساب</a></p></div>
-    <p class="small muted">أرقام المدرسة كلها في <a href="../contact/index.html">صفحة التواصل</a>، وهي نفسها المطبوعة في ورقة العائلة. لا تتعامل مع أي رقم آخر يقول صاحبه إنه من المدرسة، ولا تعطِ أحدًا رمز العائلة.</p>
+    <div class="chips" id="chips" role="group" aria-label="الأبناء"></div>
+  </header>
+  <p id="old" class="notice" hidden>لم يُحدَّث الموقع منذ أيام، فقد لا تكون البيانات الأخيرة.</p>
+  <section id="v-home" class="view" data-view="home">
+    <h3 class="sec-h" id="attn-h">يحتاج انتباهك <span class="count" id="attn-n"></span></h3>
+    <div id="attn" class="attn"></div>
+    <h3 class="sec-h">ماذا تريد أن ترى؟</h3>
+    <div id="grid" class="grid"></div>
+    <section class="card" id="re-card" hidden>
+      <h2>التسجيل للعام القادم <span class="ltr" id="re-year"></span></h2>
+      <p>أخبر المدرسة عن كل ابن: هل سيستمر في المدرسة العام القادم؟ تصل إجابتك مقفلة إلى نظام المدرسة، ويمكنك تغييرها لاحقًا بإجابة جديدة.</p>
+      <form id="re-form" class="form" novalidate>
+        <div id="re-kids"></div>
+        <p id="re-err" class="result bad" hidden aria-live="polite"></p>
+        <button type="submit">جهّز الإجابة</button>
+      </form>
+      <div id="re-out" class="sealed" hidden>
+        <p id="re-sum" class="summary"></p>
+        <p>إجابتك مقفلة ولا يقرؤها إلا نظام المدرسة. أرسلها إلى واتساب المدرسة:</p>
+        <a id="re-wa" class="button" rel="noopener noreferrer">أرسلها عبر واتساب</a>
+        <button id="re-copy" type="button" class="secondary">انسخها</button>
+        <textarea id="re-token" class="ltr small" rows="3" readonly></textarea>
+      </div>
+    </section>
+    <section class="card" id="nc-card" hidden>
+      <h2>سجّل ابنًا جديدًا <span class="ltr" id="nc-year"></span></h2>
+      <div id="nc-regs"></div>
+      <p>لأخ أو أخت يدخل المدرسة. العائلة معروفة للمدرسة، فاكتب بيانات الطفل فقط. يصل الطلب مقفلًا إلى نظام المدرسة.</p>
+      <button type="button" id="nc-open" class="secondary">ابدأ الطلب</button>
+      <form id="nc-form" class="form" novalidate hidden>
+        <label for="nc-f">اسم الطفل الأول</label><input id="nc-f" maxlength="50" required autocomplete="off">
+        <label for="nc-g">الجنس</label>
+        <select id="nc-g" required><option value="">—</option><option value="m">ذكر</option><option value="f">أنثى</option></select>
+        <label for="nc-b">تاريخ الميلاد</label><input id="nc-b" type="date" class="ltr" required>
+        <label for="nc-gr">الصف المطلوب</label><select id="nc-gr" required></select>
+        <p id="nc-age" class="result warn" hidden aria-live="polite"></p>
+        <div id="nc-info" class="grade-info" hidden></div>
+        <label for="nc-ps">المدرسة أو الروضة السابقة (إن وُجدت)</label><input id="nc-ps" maxlength="150" autocomplete="off">
+        <label for="nc-w">يوم يناسبك لزيارة المدرسة</label><select id="nc-w"></select>
+        <label for="nc-nt">ملاحظات (اختياري)</label><textarea id="nc-nt" maxlength="150" rows="2"></textarea>
+        <p id="nc-err" class="result bad" hidden aria-live="polite"></p>
+        <button type="submit">جهّز الطلب</button>
+      </form>
+      <div id="nc-out" class="sealed" hidden>
+        <p id="nc-sum" class="summary"></p>
+        <p class="ref-line">رقم المرجع: <strong id="nc-ref" class="ltr"></strong> — تظهر حالته في هذه البطاقة بعد وصوله.</p>
+        <p>طلبك مقفل ولا يقرؤه إلا نظام المدرسة. أرسله إلى واتساب المدرسة:</p>
+        <a id="nc-wa" class="button" rel="noopener noreferrer">أرسله عبر واتساب</a>
+        <button id="nc-copy" type="button" class="secondary">انسخه</button>
+        <textarea id="nc-token" class="ltr small" rows="3" readonly></textarea>
+      </div>
+    </section>
+  </section>
+  <section id="v-today" class="view" data-view="today" hidden><div id="today-box"></div></section>
+  <section id="v-results" class="view" data-view="results" hidden><div id="kids"></div></section>
+  <section id="v-att" class="view" data-view="att" hidden><div id="att-box"></div></section>
+  <section id="v-exams" class="view" data-view="exams" hidden><div id="exams-box"></div></section>
+  <section id="v-msgs" class="view" data-view="msgs" hidden>
+    <section id="msgs-card" class="chat" aria-label="الرسائل بينك وبين المدرسة"><div id="msgs"></div></section>
     
-  </section>
-  <section class="card" id="write-card" hidden>
-    <h2 id="w-title">رسالة إلى المدرسة</h2>
-    <p class="notice" id="w-when">تُقرأ رسالتك ويُرد عليها خلال يوم أو يومَي عمل، ويظهر الرد في هذه الصفحة بعد تحديثها اليومي.</p>
-    <form id="write" class="form" novalidate>
-      <div id="w-re" class="reply-to" hidden><span id="w-re-text"></span> <button type="button" id="w-re-cancel" class="secondary">إلغاء الرد</button></div>
-      <label for="w-kid">عن</label><select id="w-kid"></select>
-      <div id="w-topic-box"><label for="w-topic">الموضوع</label>
-      <select id="w-topic"><option value="general">عام</option><option value="study">الدراسة والنتائج</option><option value="other">أخرى</option></select></div>
-      <label for="w-text">الرسالة</label><textarea id="w-text" rows="4" maxlength="600"></textarea>
-      <p class="small muted">لا تكتب في الرسالة رمز العائلة ولا كلمة سر ولا رقم حساب. المدرسة لا تطلب منك أبدًا تحويل مال أو أي رقم عبر الموقع أو الرسائل.</p>
-      <p id="w-err" class="result bad" hidden aria-live="polite"></p>
-      <button type="submit">جهّز الرسالة</button>
-    </form>
-    <div id="w-out" class="sealed" hidden>
-      <p id="w-sum" class="summary"></p>
-      <p>رسالتك مقفلة الآن ولا يقرؤها إلا نظام المدرسة. أرسلها كما هي إلى الرقم الذي يفتحه الزر:</p>
-      <a id="w-wa" class="button" rel="noopener noreferrer">أرسلها عبر واتساب</a>
-      <button id="w-copy" type="button" class="secondary">انسخها</button>
-      <textarea id="w-token" class="ltr small" rows="3" readonly></textarea>
-    </div>
-    <div id="notes"></div>
-  </section>
-  <section class="card" id="pay-card" hidden>
-    <h2>الدفع بالتحويل</h2>
-    <p>الطريقة الوحيدة للدفع عبر الإنترنت: التحويل إلى حساب المدرسة.</p>
-    <dl class="facts" id="pay-facts">
+    <section class="card" id="need-card">
+      <h2>ماذا تريد؟</h2>
+      <div class="need" id="need" role="group" aria-label="ماذا تريد؟">
+        <button type="button" data-need="pay" aria-pressed="false">الدفع الإلكتروني<small>على مدار 24 ساعة</small></button><button type="button" data-need="requests" aria-pressed="false">طلب مهم<small>يُرد خلال يوم عمل</small></button><button type="button" data-need="absence" aria-pressed="false">غياب أو تأخر<small>يُرد في اليوم نفسه</small></button><button type="button" data-need="info" aria-pressed="false">سؤال أو استفسار عام<small>يُرد خلال يومي عمل</small></button><button type="button" data-need="emergency" aria-pressed="false">حالة طارئة<small>اتصال مباشر</small></button>
+      </div>
+      <ul id="ways-data" hidden><li data-code="pay" data-wa="" data-tel="" data-shown="" data-title="الدفع الإلكتروني" data-reply="على مدار 24 ساعة" data-hours="24 ساعة"></li><li data-code="requests" data-wa="7770458204" data-tel="7770458204" data-shown="+777 045 820 4" data-title="طلب مهم" data-reply="يُرد خلال يوم عمل" data-hours="أيام الدوام"></li><li data-code="absence" data-wa="7770458204" data-tel="" data-shown="+777 045 820 4" data-title="غياب أو تأخر" data-reply="يُرد في اليوم نفسه" data-hours="أيام الدوام"></li><li data-code="admission" data-wa="7770458204" data-tel="7770458204" data-shown="+777 045 820 4" data-title="تسجيل طالب جديد" data-reply="يُرد خلال يوم عمل" data-hours="أيام الدوام"></li><li data-code="info" data-wa="7770458204" data-tel="" data-shown="+777 045 820 4" data-title="سؤال أو استفسار عام" data-reply="يُرد خلال يومي عمل" data-hours="أيام الدوام"></li><li data-code="emergency" data-wa="" data-tel="71234568450" data-shown="+712 345 684 50" data-title="حالة طارئة" data-reply="اتصال مباشر" data-hours="أيام الدوام"></li></ul>
+      <div id="need-call" class="way-to" hidden><p id="need-call-text"></p><p class="actions"><a id="need-tel" class="button" href="#">اتصال</a> <a id="need-wa" class="button secondary" href="#" rel="noopener noreferrer">واتساب</a></p></div>
+      <p class="small muted">أرقام المدرسة كلها في <a href="../contact/index.html">صفحة التواصل</a>، وهي نفسها المطبوعة في ورقة العائلة. لا تتعامل مع أي رقم آخر يقول صاحبه إنه من المدرسة، ولا تعطِ أحدًا رمز العائلة.</p>
       
+    </section>
+    <section class="card" id="write-card" hidden>
+      <h2 id="w-title">رسالة إلى المدرسة</h2>
+      <p class="notice" id="w-when">تُقرأ رسالتك ويُرد عليها خلال يوم أو يومَي عمل، ويظهر الرد في هذه الصفحة بعد تحديثها اليومي.</p>
+      <form id="write" class="form" novalidate>
+        <div id="w-re" class="reply-to" hidden><span id="w-re-text"></span> <button type="button" id="w-re-cancel" class="secondary">إلغاء الرد</button></div>
+        <label for="w-kid">عن</label><select id="w-kid"></select>
+        <div id="w-topic-box"><label for="w-topic">ما موضوعها؟</label><select id="w-topic"></select></div>
+        <div id="w-subj-box" hidden><label for="w-subj">المادة</label><select id="w-subj"></select></div>
+        <div id="w-about-box" hidden><label for="w-about">الشكوى عن</label>
+        <select id="w-about"><option value="">لا أحدد</option><option value="t">معلم المادة</option><option value="h">رائد الفصل</option></select>
+        <p class="small muted">لا تصل الشكوى إلى من هي عنه أبدًا، بل إلى وكيل شؤون الطلاب أو المدير.</p></div>
+        <label for="w-text">الرسالة</label><textarea id="w-text" rows="4" maxlength="600"></textarea>
+        <p id="w-hint" class="notice small" hidden><span id="w-hint-text"></span> <button type="button" id="w-hint-go" class="secondary">نعم، انقلها</button></p>
+        <p class="small muted">لا تكتب في الرسالة رمز العائلة ولا كلمة سر ولا رقم حساب. المدرسة لا تطلب منك أبدًا تحويل مال أو أي رقم عبر الموقع أو الرسائل.</p>
+        <p id="w-err" class="result bad" hidden aria-live="polite"></p>
+        <button type="submit">جهّز الرسالة</button>
+      </form>
+      <div id="w-out" class="sealed" hidden>
+        <p id="w-sum" class="summary"></p>
+        <p class="ref-line">رقم المرجع: <strong id="w-ref" class="ltr"></strong> — اذكره إن اتصلت بالمدرسة عن هذه الرسالة.</p>
+        <p>رسالتك مقفلة الآن ولا يقرؤها إلا نظام المدرسة. أرسلها كما هي إلى الرقم الذي يفتحه الزر:</p>
+        <a id="w-wa" class="button" rel="noopener noreferrer">أرسلها عبر واتساب</a>
+        <button id="w-copy" type="button" class="secondary">انسخها</button>
+        <textarea id="w-token" class="ltr small" rows="3" readonly></textarea>
+      </div>
+    </section>
+  </section>
+  <section id="v-fees" class="view" data-view="fees" hidden>
+    <div id="fees-box"></div>
+    <section class="card" id="pay-card" hidden>
+      <h2>الدفع بالتحويل</h2>
+      <p>الطريقة الوحيدة للدفع عبر الإنترنت: التحويل إلى حساب المدرسة.</p>
+      <dl class="facts" id="pay-facts">
+        
+        
+        <dt>مرجعكم للتحويل</dt><dd><strong class="ltr" id="pay-ref"></strong> — اكتبه في ملاحظة التحويل</dd>
+      </dl>
       
-      <dt>مرجعكم للتحويل</dt><dd><strong class="ltr" id="pay-ref"></strong> — اكتبه في ملاحظة التحويل</dd>
-    </dl>
-    <ol class="notice steps">
-      <li>اتصل أو راسل موظف الدفعات قبل أن تحوّل، وطابِق معه رقم الحساب.</li>
-      <li>قارن رقم الحساب ورقم الموظف بالمطبوع في ورقة العائلة. إذا اختلف رقم فلا تحوّل، واتصل بالمدرسة.</li>
-      <li>قبل تأكيد التحويل يجب أن يظهر في تطبيق البنك اسم المستفيد كما هو أعلاه.</li>
-      <li>بعد التحويل جهّز الإشعار هنا وأرسله إلى موظف الدفعات. يصدر لك سند القبض الرسمي فور تأكده من وصول المبلغ إلى حساب المدرسة، ويرسل صورته إليك، ويظهر السند هنا بعد التحديث اليومي.</li>
-      <li><strong>لا تعدّ الدفع مكتملًا حتى تستلم سند القبض الرسمي.</strong></li>
-    </ol>
-    <form id="pay" class="form" novalidate>
-      <label for="p-way">طريقة الدفع</label><select id="p-way"></select>
-      <label for="p-no">رقم عملية التحويل</label><input id="p-no" class="ltr" autocomplete="off" maxlength="40">
-      <label for="p-amount">المبلغ</label><input id="p-amount" class="ltr" inputmode="decimal" autocomplete="off" maxlength="14">
-      <label for="p-date">تاريخ التحويل</label><input id="p-date" type="date" class="ltr">
-      <p id="p-err" class="result bad" hidden aria-live="polite"></p>
-      <button type="submit">جهّز إشعار التحويل</button>
-    </form>
-    <div id="p-out" class="sealed" hidden>
-      <p id="p-sum" class="summary"></p>
-      <p>إشعارك مقفل ولا يقرؤه إلا نظام المدرسة. أرسله إلى موظف الدفعات على واتساب؛ يصدر السند فور تأكده من وصول المبلغ، وتظهر حالته هنا بعد التحديث اليومي.</p>
-      <a id="p-wa" class="button" rel="noopener noreferrer">أرسله عبر واتساب</a>
-      <button id="p-copy" type="button" class="secondary">انسخه</button>
-      <textarea id="p-token" class="ltr small" rows="3" readonly></textarea>
-    </div>
-    <div id="tx"></div>
+      <p class="notice notice-strong copy-only" id="pay-offline">لا تُعرض بيانات الحساب بلا إنترنت، فقد تكون قديمة. افتح الصفحة والإنترنت متاح، وقارن الحساب بالمطبوع في ورقة العائلة قبل أي تحويل.</p>
+      <ol class="notice steps">
+        <li>اتصل أو راسل موظف الدفعات قبل أن تحوّل، وطابِق معه رقم الحساب.</li>
+        <li>قارن رقم الحساب ورقم الموظف بالمطبوع في ورقة العائلة. إذا اختلف رقم فلا تحوّل، واتصل بالمدرسة.</li>
+        <li>قبل تأكيد التحويل يجب أن يظهر في تطبيق البنك اسم المستفيد كما هو أعلاه.</li>
+        <li>بعد التحويل جهّز الإشعار هنا وأرسله إلى موظف الدفعات. يصدر لك سند القبض الرسمي فور تأكده من وصول المبلغ إلى حساب المدرسة، ويرسل صورته إليك، ويظهر السند هنا بعد التحديث اليومي.</li>
+        <li><strong>لا تعدّ الدفع مكتملًا حتى تستلم سند القبض الرسمي.</strong></li>
+      </ol>
+      <form id="pay" class="form" novalidate>
+        <label for="p-way">طريقة الدفع</label><select id="p-way"></select>
+        <label for="p-no">رقم عملية التحويل</label><input id="p-no" class="ltr" autocomplete="off" maxlength="40">
+        <label for="p-amount">المبلغ</label><input id="p-amount" class="ltr" inputmode="decimal" autocomplete="off" maxlength="14">
+        <label for="p-date">تاريخ التحويل</label><input id="p-date" type="date" class="ltr">
+        <p id="p-err" class="result bad" hidden aria-live="polite"></p>
+        <button type="submit">جهّز إشعار التحويل</button>
+      </form>
+      <div id="p-out" class="sealed" hidden>
+        <p id="p-sum" class="summary"></p>
+        <p>إشعارك مقفل ولا يقرؤه إلا نظام المدرسة. أرسله إلى موظف الدفعات على واتساب؛ يصدر السند فور تأكده من وصول المبلغ، وتظهر حالته هنا بعد التحديث اليومي.</p>
+        <a id="p-wa" class="button" rel="noopener noreferrer">أرسله عبر واتساب</a>
+        <button id="p-copy" type="button" class="secondary">انسخه</button>
+        <textarea id="p-token" class="ltr small" rows="3" readonly></textarea>
+      </div>
+      <div id="tx"></div>
+    </section>
   </section>
-  <section class="card" id="re-card" hidden>
-    <h2>التسجيل للعام القادم <span class="ltr" id="re-year"></span></h2>
-    <p>أخبر المدرسة عن كل ابن: هل سيستمر في المدرسة العام القادم؟ تصل إجابتك مقفلة إلى نظام المدرسة، ويمكنك تغييرها لاحقًا بإجابة جديدة.</p>
-    <form id="re-form" class="form" novalidate>
-      <div id="re-kids"></div>
-      <p id="re-err" class="result bad" hidden aria-live="polite"></p>
-      <button type="submit">جهّز الإجابة</button>
-    </form>
-    <div id="re-out" class="sealed" hidden>
-      <p id="re-sum" class="summary"></p>
-      <p>إجابتك مقفلة ولا يقرؤها إلا نظام المدرسة. أرسلها إلى واتساب المدرسة:</p>
-      <a id="re-wa" class="button" rel="noopener noreferrer">أرسلها عبر واتساب</a>
-      <button id="re-copy" type="button" class="secondary">انسخها</button>
-      <textarea id="re-token" class="ltr small" rows="3" readonly></textarea>
-    </div>
-  </section>
+  <p class="small muted fam-keep">تحفظ الصفحة على هذا الهاتف فقط: الأسماء التي تكتبها لأبنائك، وعلامات الواجبات المنجزة، وما قرأته. لا تحفظ الرمز ولا ترسل شيئًا من ذلك. <button type="button" id="forget" class="linkish">امسح ما حفظته على هذا الهاتف</button></p>
   <button id="close" type="button" class="secondary">أغلق الصفحة</button>
+  <nav class="fam-bar" id="bar" aria-label="أقسام صفحة العائلة">
+    <button type="button" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2 5 5"/></svg><span>عائلتي</span></button>
+    <button type="button" data-go="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>اليوم</span></button>
+    <button type="button" data-go="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg><span>النتائج</span><i class="dot" hidden></i></button>
+    <button type="button" data-go="msgs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.5-4A8 8 0 1120 11.5z"/></svg><span>الرسائل</span><i class="dot" hidden></i></button>
+    <button type="button" data-go="fees"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>الرسوم</span><i class="dot" hidden></i></button>
+  </nav>
 </section>
 <p class="note">لا تظهر في هذه الصفحة أسماء: الأبناء مرقّمون حسب ترتيبهم. إذا ضاعت ورقة الرمز فاطلب من المدرسة ورقة جديدة، فيتوقف الرمز القديم فورًا.</p>
+
+<section class="card install" id="install" hidden aria-labelledby="install-title">
+  <div class="install-head">
+    <img src="../icons/icon-192.png" alt="" width="56" height="56">
+    <div><h2 id="install-title">ثبّت الموقع على هاتفك</h2>
+      <p class="small muted">يفتح من أيقونة على الشاشة كتطبيق، ويعرض آخر نسخة حُفظت حتى بلا إنترنت. لا يُنزَّل شيء من خارج الموقع، ولا يُحفظ رمز العائلة.</p></div>
+  </div>
+  <div id="install-do" hidden><button type="button" class="button" id="install-btn">ثبّت الآن</button></div>
+  <div id="install-ios" hidden>
+    <ol class="install-steps">
+      <li>اضغط زر المشاركة <svg class="glyph" viewBox="0 0 24 24" aria-label="زر المشاركة"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H4.5v9.5h15V11H18"/></svg> أسفل الشاشة (أو أعلاها في iPad). إن لم تجده فاضغط <svg class="glyph" viewBox="0 0 24 24" aria-label="زر النقاط الثلاث"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg> ثم «مشاركة».</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+      <li>اضغط «إضافة». تظهر أيقونة المدرسة على شاشتك.</li>
+    </ol>
+    <button type="button" class="linkish" id="install-added">أضفتُه</button>
+  </div>
+  <div id="install-android" hidden>
+    <ol class="install-steps">
+      <li>افتح قائمة المتصفح <svg class="glyph" viewBox="0 0 24 24" aria-label="زر القائمة"><circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/></svg> أعلى الشاشة أو أسفلها.</li>
+      <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    </ol>
+  </div>
+  <div id="install-mac" hidden>
+    <ol class="install-steps">
+      <li>من قائمة «ملف» في Safari اختر «إضافة إلى Dock».</li>
+    </ol>
+  </div>
+  <p class="small install-foot"><a href="../app/index.html">طريقة التثبيت في كل جهاز</a> · <button type="button" class="linkish" id="install-later">ليس الآن</button></p>
+</section>
 </main>
-  
-  <p class="always" id="always" role="note">تنبيه دائم من المدرسة: لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
   <footer class="foot"><div class="inner">
     <div class="who"><strong>مدرسة التدريب النموذجية</strong> — 22 مايو</div>
     <div class="contact">
-      <span>هاتف: <span class="ltr">71234568450</span></span>
+      <span>هاتف: <span class="ltr">+712 345 684 50</span></span>
       <span>واتساب المدرسة: <a class="wa ltr" href="https://wa.me/7770458204" rel="noopener noreferrer">+777 045 820 4</a></span>
       <a href="https://maps.app.goo.gl/mdbHFRSckeWeeaeH9" rel="noopener noreferrer">موقع المدرسة على الخريطة</a>
     </div>
-    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-25</span></div>
+    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-26</span> · <a href="../app/index.html">ثبّت الموقع كتطبيق</a></div>
   </div></footer>
+  
+  <nav class="dock" aria-label="التنقل السريع">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5"/><path d="M6 10v9.5h12V10"/></svg><span>الرئيسية</span></a>
+    <a href="../family/index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.5-3.2 2.8-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.3"/><path d="M15.6 14.4c2.5-.2 4.4 1.5 4.9 4.3"/></svg><span>العائلة</span></a>
+    <a href="../calendar/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>التقويم</span></a>
+    <a href="../contact/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.5-4A8 8 0 1120 11.5z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5"/></svg><span>تواصل</span></a>
+    <a href="../index.html#services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>المزيد</span></a>
+  </nav>
 </body>
 </html>

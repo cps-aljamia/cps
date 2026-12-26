@@ -4,13 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>التحقق من وثائق المدرسة — مدرسة التدريب النموذجية</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#2b3289">
+  <link rel="icon" href="../icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="مدرسة التدريب">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="../app.js" defer></script>
   <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
   <script src="verify.js" defer></script>
 </head>
-<body class="page-verify">
+<body class="page-verify theme-school">
   <header class="top"><div class="bar">
     <a class="brand" href="../index.html"><span>مدرسة التدريب النموذجية</span></a>
     <nav aria-label="أقسام الموقع">
@@ -27,7 +36,13 @@
   </div></header>
   
   
+  <details class="always" id="always" role="note" open><summary>تنبيه دائم من المدرسة</summary>
+    <p>لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
+    <button type="button" class="button" id="always-ok" hidden>فهمت، أخفِ التنبيه</button></details>
   
+  
+  
+  <p class="notice offline-line" id="offline-line" role="status" hidden>لا يوجد اتصال بالإنترنت الآن: هذه آخر نسخة حُفظت في جهازك، بتاريخ <span class="ltr">2026-12-26</span>.</p>
   <main>
 <h1>التحقق من وثائق المدرسة</h1>
 <p class="lead">اكتب الرمز المطبوع على الوثيقة، أو امسح الرمز المربع بكاميرا الهاتف. تؤكد هذه الصفحة أن المدرسة أصدرت وثيقة بهذا الرمز، ونوعها، وتاريخها، وهل ما زالت سارية. لا تعرض الوثيقة نفسها ولا الأسماء ولا الدرجات.</p>
@@ -40,17 +55,52 @@
 <section id="result" class="result" hidden aria-live="polite"></section>
 <p class="note">يكفي الرمز وحده: لا تطلب هذه الصفحة اسمًا ولا أي بيانات، ويجري التحقق على جهازك دون أن يُرسل الرمز إلى أي مكان.</p>
 <p class="note" id="updated"></p>
+
+<section class="card install" id="install" hidden aria-labelledby="install-title">
+  <div class="install-head">
+    <img src="../icons/icon-192.png" alt="" width="56" height="56">
+    <div><h2 id="install-title">ثبّت الموقع على هاتفك</h2>
+      <p class="small muted">يفتح من أيقونة على الشاشة كتطبيق، ويعرض آخر نسخة حُفظت حتى بلا إنترنت. لا يُنزَّل شيء من خارج الموقع، ولا يُحفظ رمز العائلة.</p></div>
+  </div>
+  <div id="install-do" hidden><button type="button" class="button" id="install-btn">ثبّت الآن</button></div>
+  <div id="install-ios" hidden>
+    <ol class="install-steps">
+      <li>اضغط زر المشاركة <svg class="glyph" viewBox="0 0 24 24" aria-label="زر المشاركة"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H4.5v9.5h15V11H18"/></svg> أسفل الشاشة (أو أعلاها في iPad). إن لم تجده فاضغط <svg class="glyph" viewBox="0 0 24 24" aria-label="زر النقاط الثلاث"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg> ثم «مشاركة».</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+      <li>اضغط «إضافة». تظهر أيقونة المدرسة على شاشتك.</li>
+    </ol>
+    <button type="button" class="linkish" id="install-added">أضفتُه</button>
+  </div>
+  <div id="install-android" hidden>
+    <ol class="install-steps">
+      <li>افتح قائمة المتصفح <svg class="glyph" viewBox="0 0 24 24" aria-label="زر القائمة"><circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/></svg> أعلى الشاشة أو أسفلها.</li>
+      <li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    </ol>
+  </div>
+  <div id="install-mac" hidden>
+    <ol class="install-steps">
+      <li>من قائمة «ملف» في Safari اختر «إضافة إلى Dock».</li>
+    </ol>
+  </div>
+  <p class="small install-foot"><a href="../app/index.html">طريقة التثبيت في كل جهاز</a> · <button type="button" class="linkish" id="install-later">ليس الآن</button></p>
+</section>
 </main>
-  
-  <p class="always" id="always" role="note">تنبيه دائم من المدرسة: لا تطلب المدرسة أي مال عبر هذا الموقع؛ تُدفع الرسوم في مكتب المدرسة. ولا تطلب كلمة سر، ولا تطلب منك التواصل مع أي رقم غير المطبوع في ورقة العائلة أو المعلن في مكتبها.</p>
   <footer class="foot"><div class="inner">
     <div class="who"><strong>مدرسة التدريب النموذجية</strong> — 22 مايو</div>
     <div class="contact">
-      <span>هاتف: <span class="ltr">71234568450</span></span>
+      <span>هاتف: <span class="ltr">+712 345 684 50</span></span>
       <span>واتساب المدرسة: <a class="wa ltr" href="https://wa.me/7770458204" rel="noopener noreferrer">+777 045 820 4</a></span>
       <a href="https://maps.app.goo.gl/mdbHFRSckeWeeaeH9" rel="noopener noreferrer">موقع المدرسة على الخريطة</a>
     </div>
-    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-25</span></div>
+    <div class="small">آخر تحديث للموقع: <span class="ltr">2026-12-26</span> · <a href="../app/index.html">ثبّت الموقع كتطبيق</a></div>
   </div></footer>
+  
+  <nav class="dock" aria-label="التنقل السريع">
+    <a href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5"/><path d="M6 10v9.5h12V10"/></svg><span>الرئيسية</span></a>
+    <a href="../family/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.5-3.2 2.8-5 5.5-5s5 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.3"/><path d="M15.6 14.4c2.5-.2 4.4 1.5 4.9 4.3"/></svg><span>العائلة</span></a>
+    <a href="../calendar/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>التقويم</span></a>
+    <a href="../contact/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.5-4A8 8 0 1120 11.5z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5"/></svg><span>تواصل</span></a>
+    <a href="../index.html#services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>المزيد</span></a>
+  </nav>
 </body>
 </html>
